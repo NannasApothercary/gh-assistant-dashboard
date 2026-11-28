@@ -1881,7 +1881,7 @@
       const start = new Date(r[0].day.startTime);
       const eve = new Date(start); eve.setDate(eve.getDate() - 1);
       const remind = wxYmd(eve);
-      cards.push(`<div class="wx-alert batt">🔋 <b>Top off the batteries ${remind === wxYmd(now) ? 'tonight' : 'the night of ' + wxFmtDay(eve)}.</b><br>
+      cards.push(`<div class="wx-alert batt">🔋 <b>Top off the batteries ${remind === wxYmd(now) ? 'today' : wxFmtDay(eve)} by noon.</b><br>
         ${r.length} gray days in a row starting ${wxFmtDay(r[0].day.startTime)}${r.every(x => x.kwh !== null) ? ' — solar forecast ' + r.map(x => x.kwh).join(' / ') + ' kWh vs ~22–31 kWh/day use' : ' (' + r[0].day.shortForecast + ')'}.
         Quick Charge the bank to ~100% — <b>start by noon, allow 4–6 hours</b> (fall 2026 top-offs took 18–32 kWh). A full bank carries the house ~1.5 days with no sun.
         <div class="sub">Calendar reminder: ${wxFmtDay(eve)} at 12:00 PM</div>
@@ -2668,19 +2668,19 @@
       ]
     },
     {
-      id: 'eg4solar', name: 'EG4 Solar System', type: '2x 18KPV Inverters + 3x 280Ah Batteries', icon: '☀️',
+      id: 'eg4solar', name: 'EG4 Solar System', type: '2x 18KPV Inverters + 4x 280Ah Batteries', icon: '☀️',
       maintenance: [
         { name: 'Check inverter for error codes', intervalDays: 30, lastDone: null, parts: [] },
         { name: 'Inspect cable connections', intervalDays: 90, lastDone: null, parts: [] },
         { name: 'Clean inverter vents', intervalDays: 180, lastDone: null, parts: [] },
         { name: 'Inspect wiring for wear/corrosion', intervalDays: 365, lastDone: null, parts: [] },
-        { name: 'Check battery balance (all 3)', intervalDays: 365, lastDone: null, parts: [] },
+        { name: 'Check battery balance (all 4)', intervalDays: 365, lastDone: null, parts: [] },
         { name: 'Firmware update check', intervalDays: 180, lastDone: null, parts: [] },
       ],
       parts: [
         { name: 'Inverter model', number: '18KPV-12LV (x2)' },
-        { name: 'Battery model', number: 'WM-48-280-IN-LL-00 (x3)' },
-        { name: 'Total capacity', number: '43 kWh (3 x 14.3 kWh)' },
+        { name: 'Battery model', number: 'WM-48-280-IN-LL-00 (x4)' },
+        { name: 'Total capacity', number: '57.2 kWh (4 x 14.3 kWh) — ~48.6 kWh usable at 15% floor' },
         { name: 'EG4 Support', number: '1-903-609-1988' },
       ],
       log: []
@@ -2919,7 +2919,8 @@
         if (!eq) return;
         if (d.log && d.log.length > eq.log.length) eq.log = d.log;
         (d.maint||[]).forEach(sm => {
-          const m = (eq.maintenance||[]).find(x => x.name === sm.name);
+          const nm = ({ 'Check battery balance (all 3)': 'Check battery balance (all 4)' })[sm.name] || sm.name; // renamed 2026-11-28 (4th battery)
+          const m = (eq.maintenance||[]).find(x => x.name === nm);
           if (m && sm.lastDone) m.lastDone = sm.lastDone;
         });
       });
