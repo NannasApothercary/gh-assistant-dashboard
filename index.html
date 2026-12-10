@@ -2567,10 +2567,10 @@
       ]
     },
     {
-      id: 'corolla', name: '2024 Corolla SE', type: 'Car | VIN ...RP123037 | Professionally serviced — no DIY | ~140 mi/wk (3.5 days × 40 mi)', icon: '🚗',
+      id: 'corolla', name: '2024 Corolla SE', type: 'Car | VIN ...RP123037 | Tire rotation @ Lakeland Toyota (covered) | Oil every 10k mi → Christmas break | ~140 mi/wk', icon: '🚗',
       maintenance: [
-        { name: 'Oil & filter change', intervalDays: 180, lastDone: '2026-04-25', parts: ['Toyota 90915-YZZN1 filter', '0W-20 synthetic (4.4 qt)'] },
-        { name: 'Tire rotation', intervalDays: 180, lastDone: '2026-04-25', parts: [] },
+        { name: 'Oil & filter change (10k mi — Christmas break)', intervalDays: 365, lastDone: '2026-12-10', parts: ['Toyota 90915-YZZN1 filter', '0W-20 synthetic (4.4 qt)', 'STANDING RULE: do over Christmas break each year', 'If Lakeland Toyota → bring a coupon, or DIY'] },
+        { name: 'Tire rotation (every 5k mi)', intervalDays: 250, lastDone: '2026-12-10', parts: ['Covered at Lakeland Toyota — no charge', '5k mi ≈ 36 wks at ~140 mi/wk'] },
         { name: 'Cabin air filter', intervalDays: 365, lastDone: null, parts: [] },
         { name: 'Engine air filter', intervalDays: 545, lastDone: null, parts: [] },
         { name: 'Spark plugs', intervalDays: 1095, lastDone: null, parts: [] },
@@ -2580,12 +2580,14 @@
         { name: 'Oil', number: '0W-20 Full Synthetic (4.4 qt)' },
         { name: 'Spare key', number: 'In lock box' },
         { name: 'Driving avg', number: '~140 mi/wk → ~7,280 mi/yr' },
-        { name: 'Next oil change', number: '~2026-10-22 (6-mo interval hits before 5,000 mi)' },
+        { name: 'Next oil change', number: 'Christmas break 2027 (10k-mi interval; bring coupon to Lakeland Toyota or DIY)' },
+        { name: 'Next tire rotation', number: '~Aug 2027 / +5,000 mi — Lakeland Toyota (covered)' },
       ],
       log: [
         { date: '2024-01-01', service: 'Purchased', notes: 'Paid off 2/21/2024' },
         { date: '2025-10-16', service: 'Oil change (estimated)', notes: 'Baseline — confirm actual date at next service' },
         { date: '2026-04-25', service: 'Dealership oil change + tire rotation', notes: 'Next due ~2026-10-22 (6 mo). At 140 mi/wk, mileage interval (5,000 mi) takes ~36 wks, so time hits first.' },
+        { date: '2026-12-10', service: 'Oil change + tire rotation', notes: 'Intervals reset per Greg: tire rotation every 5k mi (covered at Lakeland Toyota); oil every 10k mi, standing rule = Christmas break each year. If at Lakeland, bring a coupon — or DIY.' },
       ]
     },
     {
